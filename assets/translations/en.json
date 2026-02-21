@@ -1,0 +1,8 @@
+{
+  "hello": "Hello",
+  "welcome": "Welcome, {name}!",
+  "items_count": "{count} items",
+  "items_count_plural": "{count, plural, zero{No items} one{1 item} other{# items}}",
+  "settings_title": "Settings",
+  "settings_language": "Language"
+}

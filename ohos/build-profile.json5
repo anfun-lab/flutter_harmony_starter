@@ -1,0 +1,53 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "/Users/anfun/.ohos/config/default_ohos_R-dQ70OEegBCR7J1Phg7Oy1jV0PBe0lkKJyqLQoFPsA=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001BE50DB203E091F032141BE05C3629833DDECDD4A6DF3B6BF53936C15EB5A36F4C368A2DC60DFA19",
+          "profile": "/Users/anfun/.ohos/config/default_ohos_R-dQ70OEegBCR7J1Phg7Oy1jV0PBe0lkKJyqLQoFPsA=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "/Users/anfun/.ohos/config/default_ohos_R-dQ70OEegBCR7J1Phg7Oy1jV0PBe0lkKJyqLQoFPsA=.p12",
+          "storePassword": "0000001BDBC2F0204544A6312A98E4E996DB71AC91DC28212FBF064B627A5A6D21A05900042A2DE4C1A990"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "compatibleSdkVersion": "5.1.0(18)",
+        "runtimeOS": "HarmonyOS",
+        "targetSdkVersion": ""
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug"
+      },
+      {
+        "name": "profile"
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}

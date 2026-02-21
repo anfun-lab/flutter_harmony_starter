@@ -1,0 +1,8 @@
+{
+  "hello": "你好",
+  "welcome": "欢迎，{name}！",
+  "items_count": "{count} 条数据",
+  "items_count_plural": "{count, plural, zero{没有数据} one{1 条数据} other{# 条数据}}",
+  "settings_title": "设置",
+  "settings_language": "语言"
+}
