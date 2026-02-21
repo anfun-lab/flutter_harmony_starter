@@ -1,84 +1,70 @@
-# Riverpod 结构
+# flutter_harmony_starter
 
-一个基于 MVVM 设计模式、使用 Riverpod 状态管理、Shared Preferences、Retrofit 网络请求、GoRouter 路由的 Flutter 项目模板。
+一个面向 Flutter + HarmonyOS（OpenHarmony）场景的工程模板，内置 Riverpod、路由、网络、序列化、本地化与常用基础能力，适合作为中大型项目的起步骨架。
 
-## 项目初始化设置指南（重要！按顺序操作）
+## 项目简介
 
-1. **替换 AndroidManifest.xml 后必须修改以下内容**：
-   - 修改 `android:label` 为你的 App 名称
-   - 修改深链（Deep Linking）的 host 名称：
-     - Android：打开 `android/app/src/main/AndroidManifest.xml`，搜索 `<!-- Deep linking -->`，把 `android:host="flutterbooksample.com"` 改为你的域名（如 `yourdomain.com`），http 和 https 方案都要改。
-     - iOS：打开 `ios/Runner/Info.plist`，搜索 `flutterbooksample.com`，全部替换成你的域名。
+- 项目名称：`flutter_harmony_starter`
+- 技术栈：Flutter、Hooks Riverpod、GoRouter、Dio、Retrofit、Freezed、Drift
+- 平台：Android / iOS / HarmonyOS（含相关适配依赖）
 
-2. **修改包名和 App 名称（推荐顺序执行）**：
-   ```bash
-   flutter pub run change_app_package_name:main com.yourcompany.yourapp
-   flutter pub global run rename --bundleId com.yourcompany.yourapp
-   flutter pub global run rename --appname "你的App名称"
-   ```
-   然后全局搜索替换旧包名（如 `package:app`）为新包名（`package:yourapp`）。
+## 快速开始
 
-3. **修改 pubspec.yaml 中的 name 字段和 main.dart 中的 App 名称**。
+### 1) 获取依赖
 
-4. **安装并生成代码必需工具**：
-   ```bash
-   dart pub global activate flutter_gen
-   dart pub global activate build_runner
-   flutter pub run build_runner build --delete-conflicting-outputs
-   ```
-
-5. **Android 添加网络权限**（AndroidManifest.xml）：
-   ```xml
-   <uses-permission android:name="android.permission.INTERNET"/>
-   ```
-
-6. **安装并运行 custom_lint（代码规范检查）**：
-   ```bash
-   # 全局安装（只需一次）
-   dart pub global activate custom_lint
-   
-   # 在项目中运行检查
-   dart run custom_lint
-   ```
-
-7. **更新数字资产链接文件（用于 Android App Links 验证）**：
-   - 修改 `android/app/src/main/res/raw/assetlinks.json` 中的域名和 SHA256 指纹
-   - 上传到你的域名根目录下的 `.well-known/assetlinks.json`
-
-8. （原第8步缺失，跳过）
-
-9. **正式打包前请严格遵循 Flutter 官方 Android 发布指南**：
-   https://docs.flutter.dev/deployment/android  
-   然后配置好 `key.properties` 和签名密钥。
-
-10. **Mac 获取发布版（Release）证书指纹**：
-    ```bash
-    keytool -list -v -alias 你的密钥别名 -keystore /路径/到/your-release-keystore.jks
-    ```
-
-11. **Mac 获取调试版（Debug）证书指纹**：
-    ```bash
-    keytool -list -v -alias androiddebugkey -keystore ~/.android/debug.keystore
-    ```
-
-12. **iOS 推送通知配置**（强烈推荐看这个视频一步步操作）：
-    https://youtu.be/Hg1ZJjWzRxs?feature=shared
-
-13. **如果要支持 Web 平台**：
-    ```bash
-    gcloud init
-    gsutil cors set cors.json gs://你的-storage-bucket
-    ```
-
-14. **深链（App Links）托管 assetlinks.json 最快方法**（推荐）：
-    https://medium.com/androiddevelopers/android-app-links-deploy-assetlinks-json-in-minutes-d7082dffcac
-
-完成以上所有步骤后，你的 Riverpod + MVVM 项目结构就完全准备好了，可以开始愉快地开发啦！如果有任何步骤卡住，欢迎随时提问。
-
-## 其他
-
-### 国际化生产
-运行
+```bash
+flutter pub get
 ```
+
+### 2) 生成代码
+
+```bash
+flutter pub run build_runner build --delete-conflicting-outputs
+```
+
+### 3) 运行项目
+
+```bash
+flutter run
+```
+
+## 常用命令
+
+### 本地化 key 生成
+
+```bash
 easy_localization:generate -S "assets/translations" -O "lib/generated" -o "locale_keys.g.dart" -f keys
 ```
+
+## 目录结构（精简）
+
+```text
+lib/
+  core/         # 主题、常量、DI、路由、服务
+  data/         # 数据模型与数据层实现
+  features/     # 业务模块
+  shared/       # 公共 provider / utils / widgets
+```
+
+## 技术支持（有偿）
+
+如你在以下方面需要支持，我可提供**有偿技术指导**：
+
+- 项目定制
+- 疑难问题排查
+- 插件 HarmonyOS（OpenHarmony）适配与迁移
+- 现有项目鸿蒙兼容性评估与改造建议
+
+可通过添加QQ1757067887
+
+## 请我喝杯咖啡 ☕
+
+如果这个项目对你有帮助，欢迎支持一下。
+
+### 微信收款码
+
+![微信收款码](doc/wechat_qr.jpeg)
+
+### 支付宝收款码
+
+![支付宝收款码](doc/alipay_qr.jpeg)
