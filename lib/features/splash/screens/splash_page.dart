@@ -21,12 +21,12 @@ class _SplashPageState extends ConsumerState<SplashPage> {
     });
   }
 
-  init() async {
+  void init() async {
     // 这里可以做一些初始化操作，比如预加载数据、检查更新等
     ref.read(routerProvider).replace(Routes.root);
   }
 
-  checkAgreement() async {
+  void checkAgreement() async {
     final sharedPreferences = ref.read(sharedPreferencesProvider);
     var isAgreementConfirm = sharedPreferences.getBool('is_agreement');
 

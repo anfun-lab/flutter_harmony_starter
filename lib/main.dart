@@ -1,6 +1,6 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_harmony_starter/core/di/providers.dart';
-import 'package:flutter_harmony_starter/generated/codegen_loader.g.dart';
+import 'package:flutter_harmony_starter/gen/strings.g.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_transitions/go_transitions.dart';
 import 'package:flutter_harmony_starter/shared/utils/feedback_util.dart';
 import 'package:flutter_harmony_starter/shared/providers/theme_provider.dart';
@@ -17,25 +17,23 @@ void main() async {
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
 
-  // 初始化 easy_localization
-  await EasyLocalization.ensureInitialized();
-
   final prefs = await SharedPreferences.getInstance();
+
+  final savedLocale = prefs.getString('app_locale');
+  if (savedLocale == 'zh') {
+    await LocaleSettings.setLocale(AppLocale.zh);
+  } else if (savedLocale == 'en') {
+    await LocaleSettings.setLocale(AppLocale.en);
+  } else {
+    await LocaleSettings.useDeviceLocale();
+  }
 
   runApp(
     ProviderScope(
       overrides: [
         sharedPreferencesProvider.overrideWith((ref) => prefs),
       ],
-      child: EasyLocalization(
-        supportedLocales: [
-          const Locale('en'),
-          const Locale('zh'),
-        ],
-        fallbackLocale: const Locale('zh'),
-        useFallbackTranslations: true,
-        assetLoader: CodegenLoader(),
-        path: "assets/translations",
+      child: TranslationProvider(
         child: const MyApp(),
       ),
     ),
@@ -62,9 +60,9 @@ class MyApp extends ConsumerWidget {
         darkTheme: darkTheme,
         themeMode: themeMode,
         routerConfig: router,
-        localizationsDelegates: context.localizationDelegates,
-        supportedLocales: context.supportedLocales,
-        locale: context.locale,
+        locale: TranslationProvider.of(context).flutterLocale, // use provider
+        supportedLocales: AppLocaleUtils.supportedLocales,
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
         builder: (context, child) => AppStartupWidget(
           onLoaded: (context) => easyLoading(context, child),
         ),

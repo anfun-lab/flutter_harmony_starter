@@ -8,7 +8,7 @@ class WebviewPage extends HookWidget {
   final String? url;
   final String? html;
 
-  loadContent(
+  void loadContent(
     WebViewController webviewController,
   ) {
     if (url == null && html == null) {
@@ -21,11 +21,11 @@ class WebviewPage extends HookWidget {
     }
   }
 
-  loadUrl(WebViewController webviewController, String url) {
+  void loadUrl(WebViewController webviewController, String url) {
     webviewController.loadRequest(Uri.parse(url));
   }
 
-  loadHtml(WebViewController webviewController, String html) {
+  void loadHtml(WebViewController webviewController, String html) {
     webviewController.loadHtmlString(html);
   }
 
