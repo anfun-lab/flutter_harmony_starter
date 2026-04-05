@@ -29,13 +29,6 @@ class LoadingUtil {
 }
 
 class ToastUtil {
-  // static void showToast(String message, {EasyLoadingToastPosition? alignment}) {
-  //   EasyLoading.showToast(
-  //     message,
-  //     toastPosition: alignment ?? EasyLoadingToastPosition.bottom,
-  //   );
-  // }
-
   static void showToast(
     String message, {
     Alignment? alignment,
@@ -47,7 +40,7 @@ class ToastUtil {
       style: ToastificationStyle.simple,
       title: Text(message),
       alignment: Alignment.bottomCenter,
-      autoCloseDuration: const Duration(seconds: 4),
+      autoCloseDuration: const Duration(seconds: 2),
       animationBuilder: (context, animation, alignment, child) {
         return FadeTransition(opacity: animation, child: child);
       },
@@ -77,7 +70,7 @@ class ToastUtil {
       title: Text("错误"),
       description: Text(message),
       alignment: Alignment.bottomCenter,
-      autoCloseDuration: const Duration(seconds: 4),
+      autoCloseDuration: const Duration(seconds: 2),
       borderRadius: BorderRadius.circular(100.0),
       boxShadow: lowModeShadow,
     );
@@ -97,7 +90,7 @@ class ToastUtil {
       title: Text(title ?? "提示"),
       description: Text(message),
       alignment: Alignment.bottomCenter,
-      autoCloseDuration: const Duration(seconds: 4),
+      autoCloseDuration: const Duration(seconds: 2),
       borderRadius: BorderRadius.circular(100.0),
       boxShadow: lowModeShadow,
     );

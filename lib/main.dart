@@ -12,6 +12,7 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:toastification/toastification.dart';
 
 void main() async {
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
@@ -33,8 +34,10 @@ void main() async {
       overrides: [
         sharedPreferencesProvider.overrideWith((ref) => prefs),
       ],
-      child: TranslationProvider(
-        child: const MyApp(),
+      child: ToastificationWrapper(
+        child: TranslationProvider(
+          child: const MyApp(),
+        ),
       ),
     ),
   );

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_transitions/go_transitions.dart';
 import 'package:flutter_harmony_starter/core/styles.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class AppTheme {
   static ThemeData get lightTheme => _buildTheme(Brightness.light);
@@ -9,8 +10,10 @@ class AppTheme {
 
   static ThemeData _buildTheme(Brightness brightness) {
     final isDark = brightness == Brightness.dark;
+    final primaryColor = const Color(0xff3D5CFF);
     final colorScheme = ColorScheme.fromSeed(
-      seedColor: const Color(0xff3D5CFF),
+      seedColor: primaryColor,
+      primary: primaryColor,
       brightness: brightness,
     );
 
@@ -114,6 +117,13 @@ class AppTheme {
       ),
       iconTheme: IconThemeData(color: isDark ? Colors.white : Colors.black),
       extensions: [
+        SkeletonizerConfigData(
+          effect: ShimmerEffect(
+            baseColor: isDark ? Colors.grey[800]! : Colors.grey[300]!,
+            highlightColor: isDark ? Colors.grey[700]! : Colors.grey[100]!,
+            duration: Duration(seconds: 1),
+          ),
+        ),
         isDark ? Styles.darkTheme() : Styles.defaultTheme(),
       ],
     );
