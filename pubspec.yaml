@@ -121,6 +121,7 @@ dependencies:
       path: flutter_inappwebview_windows
       ref: br_v6.1.5_ohos
   skeletonizer: ^2.1.3
+  mobile_scanner: ^7.2.0
 
 
 dependency_overrides:
